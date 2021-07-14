@@ -1,0 +1,333 @@
+This page describes how to install OJS for macOS and Linux. These are individually created instructions, the official instructions can be found here: 
+- https://github.com/pkp/ojs/tree/main/docs 
+- https://docs.pkp.sfu.ca/dev/documentation/en/getting-started
+
+
+
+
+# Linux (Ubuntu 18.04) 
+
+## **0. Preparation** 
+### **Check PHP**
+
+Open your terminal and type in:
+
+```bash
+php -v
+```
+
+If your php version is older than 7.4. please update to it. You can follow [this guide](https://www.cloudbooklet.com/upgrade-php-version-to-php-7-4-on-ubuntu/).
+
+Also if you do not have php installed run this command: 
+```
+sudo apt-get install php  
+```
+Make sure you have the php extensions `xml`, `mbstring` and `intl` installed. You can add extensions to php with the command:
+
+```
+sudo apt-get install php-<extension name>
+```
+
+### **Check PostgreSQL**
+Open your terminal and type in:
+
+```bash
+psql -V
+```
+
+If you PostgreSQL is older than 9.1.5 please update to a fitting one.
+
+Also if you do not have PostgreSQL installed run this command: 
+```
+sudo apt-get install postgresql
+```
+
+Now install the PostgreSQL extension for php:
+```
+sudo apt-get install php-pgsql
+```
+
+### **Check Apache**
+
+Your apache version should be at least 1.3.2. 
+
+### **Other Tools**
+You also need the `composer` command line tool. In addition you need to have `npm` installed. 
+
+---
+<br/>
+
+## **1. Fork and Clone the OJS Repository**
+
+Fork  the [OJS repository](https://github.com/pkp/ojs) on github. Clone your fork to your local computer via `git clone`.
+
+Change into the new repository with `cd ojs`.
+
+In this folder run: 
+``` 
+git submodule update --init --recursive
+```
+
+After the last command has finished run:
+```
+cp config.TEMPLATE.inc.php config.inc.php
+```
+
+---
+<br/>
+
+## **2. Set up PostgreSQL**
+
+Create a new a user in PostgreSQL with the following command:
+```
+sudo -u postgres createuser -P -d ojs 
+``` 
+*The username can be anything you like but we like to keep it simple :)*
+
+Then you are asked to create a password for this user. Again this can be anything you like but you need to remember it.
+
+Finally create a database with the new user:
+```
+sudo -u postgres createdb -O ojs ojs_db 
+``` 
+
+Back in the cloned repository folder open the new `config.inc.php` in your editor of choice. In the editor go the `[database]` section and enter your PostgreSQL data like so:
+```
+driver = postgres
+host = localhost
+username = ojs
+password = ojs
+name = ojs_db
+```
+
+---
+<br/>
+
+## **3. Get OJS on to localhost**
+
+Run the following commands consecutively in the `ojs` folder:
+
+```
+composer --working-dir=lib/pkp update
+```
+
+```
+composer --working-dir=plugins/paymethod/paypal update
+``` 
+
+```
+composer --working-dir=plugins/generic/citationStyleLanguage update
+```
+
+Install the dependencies with npm:
+
+``` 
+npm install
+npm run build
+``` 
+
+(If there are problems with the npm packages try `npm audit fix`.)
+
+Start the server with: 
+
+```
+php -S localhost:8000
+``` 
+
+---
+<br/>
+
+## **4. Finish your OJS installation**
+1. Go to [localhost:8000](http://localhhost:8000) in your browser. And follow the instructions on the page.
+
+2. Start the database with: 
+```
+sudo -u postgres psql
+```
+
+3. Check that all files under Pre-Installations steps are writable. It should a *Yes* next to the file name. You can edit permissions with the `chmod 777 <filename_or_foldername>` command.
+
+3. Create an administrator account with username, password, and email.
+
+4. Set the locales and character sets.
+
+5. Create a folder for upload files which accessible to OJS and write the path into the specified field.
+
+6. Make sure PostgreSQL is selected as the database driver. If it shows `[PostgreSQL]` OJS can not find your PGSQL installation. In that case check if have PGSQL and the php-extension installed (view 0. Preparation). 
+
+7. Enter your user and its password that you have created in Step 2 into the database form.
+
+8. For the database name you can enter the already existing database or you enter a new database name.
+
+10. Do not change the OAI settings.
+
+11. Press <button>Install Open Journal Systems</button> .
+
+<br/>
+:tada: You are done :confetti_ball:
+<br/>
+
+---
+
+## **Typical pitfalls**
+
+1. Only start the `php -S localhost:8000` in the ojs folder. Otherwise the OJS server will not find its subdirectories.
+
+2. Plugins will only work if a journal is instituted!
+
+
+<br/>
+<br/>
+
+
+
+# macOS (11.2.2)
+## **0. Preparation** 
+### **Check PHP**
+
+Open your terminal and type in:
+
+```
+php -v
+```
+
+If your php version is older than 7.4. please update or install it. You can follow [this guide](https://getgrav.org/blog/macos-bigsur-apache-multiple-php-versions). Please note that there may be problems when using php 8.0, with 7.4 it should work. 
+
+### **Check PostgreSQL**
+
+Open your terminal and type in:
+
+```
+psql -V
+```
+
+If you PostgreSQL is older than 9.1.5 please update to a fitting one.
+
+Also if you do not have PostgreSQL installed you can follow [this guide](https://brew.sh/) to install the package manager Homebrew. Then you are able to install PostgreSQL via Homebrew by typing in: 
+```
+brew install postgresql
+```
+
+### **Check Apache**
+
+Your apache version should be at least 1.3.2. If you do not have installed Apache you can follow [this guide](https://getgrav.org/blog/macos-bigsur-apache-multiple-php-versions). 
+
+### **Other Tools**
+You also need the `composer` command line tool. In addition you need to have `npm` installed. 
+
+---
+<br/>
+
+## **1. Fork and Clone the OJS Repository**
+
+Fork  the [OJS repository](https://github.com/pkp/ojs) on github. Clone your fork to your local computer via `git clone`.
+
+Change into the new repository with `cd ojs`.
+
+In this folder run: 
+``` 
+git submodule update --init --recursive
+```
+
+After the last command has finished run:
+```
+cp config.TEMPLATE.inc.php config.inc.php
+```
+---
+<br/>
+
+## **2. Set up PostgreSQL**
+
+Create a new a user in PostgreSQL with the following command:
+```
+sudo -u postgres createuser -P -d ojs 
+``` 
+*The username can be anything you like but we like to keep it simple :)*
+
+Then you are asked to create a password for this user. Again this can be anything you like but you need to remember it.
+
+Finally create a database with the new user:
+```
+sudo -u postgres createdb -O ojs ojs_db 
+``` 
+
+Back in the cloned repository folder open the new `config.inc.php` in your editor of choice. In the editor go the `[database]` section and enter your PostgreSQL data like so:
+```
+driver = postgres
+host = localhost
+username = ojs
+password = ojs
+name = ojs_db
+```
+
+---
+<br/>
+
+## **3. Get OJS on to localhost**
+
+Run the following commands consecutively in the `ojs` folder:
+
+```
+composer --working-dir=lib/pkp update
+```
+
+```
+composer --working-dir=plugins/paymethod/paypal update
+``` 
+
+```
+composer --working-dir=plugins/generic/citationStyleLanguage update
+```
+
+Install the dependencies with npm:
+
+``` 
+npm install
+npm run build
+``` 
+
+(If there are problems with the npm packages try `npm audit fix`.)
+
+Start the server with: 
+
+```
+php -S localhost:8000
+``` 
+
+---
+<br/>
+
+## **4. Finish your OJS installation**
+1. Go to [localhost:8000](http://localhhost:8000) in your browser. And follow the instructions on the page.
+
+2. Start the database with: 
+    ```
+    brew services start postgresql
+    ```
+    Later on if you do not want to use ojs you can close it you can stop it with 
+   
+    ```
+    brw services stop postgresql 
+    ```
+
+3. Check that all files under Pre-Installations steps are writable. It should a *Yes* next to the file name. You can edit permissions with the `chmod 777 <filename_or_foldername>` command.
+
+3. Create an administrator account with username, password, and email.
+
+4. Set the locales and character sets.
+
+5. Create a folder for upload files which accessible to OJS and write the path into the specified field.
+
+6. Make sure PostgreSQL is selected as the database driver. 
+
+7. Enter your user and its password that you have created in Step 2 into the database form.
+
+8. For the database name you can enter the already existing database or you enter a new database name.
+
+10. Do not change the OAI settings.
+
+11. Press <button>Install Open Journal Systems</button> .
+
+<br/>
+:tada: You are done :confetti_ball:
+<br/>
