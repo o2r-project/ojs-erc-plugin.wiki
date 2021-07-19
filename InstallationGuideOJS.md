@@ -1,13 +1,12 @@
-This page describes how to install OJS for macOS and Linux. These are individually created instructions, the official instructions can be found here: 
+This page describes how to install OJS for macOS and Linux. These are individually created instructions with an eye on developing OJS plugins. The official instructions can be found here:
+
 - https://github.com/pkp/ojs/tree/main/docs 
 - https://docs.pkp.sfu.ca/dev/documentation/en/getting-started
-
-
-
 
 # Linux (Ubuntu 18.04) 
 
 ## **0. Preparation** 
+
 ### **Check PHP**
 
 Open your terminal and type in:
@@ -16,43 +15,66 @@ Open your terminal and type in:
 php -v
 ```
 
-If your php version is older than 7.4. please update to it. You can follow [this guide](https://www.cloudbooklet.com/upgrade-php-version-to-php-7-4-on-ubuntu/).
+If your PHP version is older than `7.4.x`, then please update to it. For Ubuntu, you can follow [this guide](https://www.cloudbooklet.com/upgrade-php-version-to-php-7-4-on-ubuntu/).
 
-Also if you do not have php installed run this command: 
-```
+If you do not have PHP then install it with this command:
+
+```bash
 sudo apt-get install php  
 ```
-Make sure you have the php extensions `xml`, `mbstring` and `intl` installed. You can add extensions to php with the command:
 
-```
+Make sure you have the PHP extensions `xml`, `mbstring` and `intl` installed. You can add extensions to PHP with the command:
+
+```bash
 sudo apt-get install php-<extension name>
 ```
 
 ### **Check PostgreSQL**
-Open your terminal and type in:
+
+Open your terminal and type
 
 ```bash
 psql -V
 ```
 
-If you PostgreSQL is older than 9.1.5 please update to a fitting one.
+If you PostgreSQL is older than `9.1.5` please update to a newer one.
 
 Also if you do not have PostgreSQL installed run this command: 
-```
+
+```bash
 sudo apt-get install postgresql
 ```
 
 Now install the PostgreSQL extension for php:
-```
+
+```bash
 sudo apt-get install php-pgsql
 ```
 
+Alternatively, you can also run PostgeSQL in a Docker container:
+
+```bash
+docker run --name ojs-dev-postgres -p 5432:5432 -e POSTGRES_USER=ojs -e POSTGRES_PASSWORD=ojs -v $(pwd)/postgres-data:/var/lib/postgresql/data postgres:13
+```
+
+This runs the latest release of PosgreSQL version 9 on the default port on the host machine, and creates a user `ojs` with the same password. Optionally, you can also mounts a local directory for persistent data storage.
+
+If you want to stop and start the container, use
+
+```bash
+docker start ojs-dev-postgres
+docker stop ojs-dev-postgres
+```
+
+Docker is also great to try out different versions or different databases.
+
 ### **Check Apache**
 
-Your apache version should be at least 1.3.2. 
+Your Apache version, it should be at least 1.3.2. 
 
 ### **Other Tools**
-You also need the `composer` command line tool. In addition you need to have `npm` installed. 
+
+You also need the [`composer`](https://getcomposer.org/download/) and [`npm`](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm#using-a-node-version-manager-to-install-nodejs-and-npm) command line tools.
 
 ---
 <br/>
@@ -79,19 +101,23 @@ cp config.TEMPLATE.inc.php config.inc.php
 ## **2. Set up PostgreSQL**
 
 Create a new a user in PostgreSQL with the following command:
-```
+
+```bash
 sudo -u postgres createuser -P -d ojs 
-``` 
+```
+
 *The username can be anything you like but we like to keep it simple :)*
 
 Then you are asked to create a password for this user. Again this can be anything you like but you need to remember it.
 
 Finally create a database with the new user:
-```
+
+```bash
 sudo -u postgres createdb -O ojs ojs_db 
 ``` 
 
 Back in the cloned repository folder open the new `config.inc.php` in your editor of choice. In the editor go the `[database]` section and enter your PostgreSQL data like so:
+
 ```
 driver = postgres
 host = localhost
@@ -100,33 +126,40 @@ password = ojs
 name = ojs_db
 ```
 
+To run configuration commands in a Docker container to the same effect, you can use the [`psql` shell](https://www.postgresqltutorial.com/postgresql-cheat-sheet/) to connect to the database in the container and create the database:
+
+```bash
+psql -h localhost -U ojs
+# enter password...
+```
+
 ---
 <br/>
 
-## **3. Get OJS on to localhost**
+## **3. Start OJS on localhost**
 
 Run the following commands consecutively in the `ojs` folder:
 
-```
+```bash
 composer --working-dir=lib/pkp update
 ```
 
-```
+```bash
 composer --working-dir=plugins/paymethod/paypal update
 ``` 
 
-```
+```bash
 composer --working-dir=plugins/generic/citationStyleLanguage update
 ```
 
-Install the dependencies with npm:
+Install the JavaScript (development) dependencies and tools with `npm`:
 
 ``` 
 npm install
 npm run build
 ``` 
 
-(If there are problems with the npm packages try `npm audit fix`.)
+(If there are problems with the `npm` packages try `npm audit fix`.)
 
 Start the server with: 
 
@@ -138,14 +171,17 @@ php -S localhost:8000
 <br/>
 
 ## **4. Finish your OJS installation**
+
 1. Go to [localhost:8000](http://localhhost:8000) in your browser. And follow the instructions on the page.
+2. Start the database with:
+   
+   ```bash
+   sudo -u postgres psql
+   ```
 
-2. Start the database with: 
-```
-sudo -u postgres psql
-```
+   or with the Docker command as shown above.
 
-3. Check that all files under Pre-Installations steps are writable. It should a *Yes* next to the file name. You can edit permissions with the `chmod 777 <filename_or_foldername>` command.
+3. Check that all files under the "Pre-Installation" step are writable. There should be a *Yes* next to each file name. You can edit permissions with the `chmod 777 <filename_or_foldername>` command.
 
 3. Create an administrator account with username, password, and email.
 
@@ -175,14 +211,14 @@ sudo -u postgres psql
 
 2. Plugins will only work if a journal is instituted!
 
-
 <br/>
 <br/>
-
 
 
 # macOS (11.2.2)
+
 ## **0. Preparation** 
+
 ### **Check PHP**
 
 Open your terminal and type in:
