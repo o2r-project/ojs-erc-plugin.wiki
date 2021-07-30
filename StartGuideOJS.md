@@ -9,7 +9,7 @@ This page describes how to start OJS on macOS. As a prerequisite, OJS must be in
     ```
 2.  Navigate to your OJS instance in a second terminal 
     ```
-    cd /Users/tomniers/Desktop/ojs_stuff/ojs
+    cd /ojs
     ```
     ```
     php -S localhost:8000
