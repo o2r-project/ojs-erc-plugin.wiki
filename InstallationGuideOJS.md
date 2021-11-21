@@ -238,20 +238,34 @@ cp config.TEMPLATE.inc.php config.inc.php
 
 ## **2. Set up PostgreSQL**
 
+Start PostgreSQL: 
+```
+brew services start postgresql
+```
+
+Get into the PostgreSQL environment: 
+```
+psql postgres 
+```
+
 Create a new a user in PostgreSQL with the following command:
 ```
-sudo -u postgres createuser -P -d ojs 
+CREATE ROLE ojs WITH PASSWORD 'ojs';
 ``` 
-*The username can be anything you like but we like to keep it simple :)*
-
-Then you are asked to create a password for this user. Again this can be anything you like but you need to remember it.
+*This can be anything you like but you need to remember it. :)* You can control the created role by typing `\du`.
 
 Finally create a database with the new user:
 ```
-sudo -u postgres createdb -O ojs ojs_db 
+CREATE DATABASE ojs_db;
 ``` 
+You can control the created dataase by typing `\list`.
 
-Back in the cloned repository folder open the new `config.inc.php` in your editor of choice. In the editor go the `[database]` section and enter your PostgreSQL data like so:
+Now you need to grant all rights on the created database, here `ojs_db`, to the user created above, here to the role `ojs`.
+```
+GRANT ALL PRIVILEGES ON DATABASE ojs_db TO ojs;
+```
+
+Back in the cloned repository folder open the new `config.inc.php` in your editor of choice. In the editor go to the `[database]` section and enter your PostgreSQL data like so:
 ```
 driver = postgres
 host = localhost
@@ -259,6 +273,8 @@ username = ojs
 password = ojs
 name = ojs_db
 ```
+
+You can also later edit these settings during the installation process in the browser. 
 
 ---
 <br/>
@@ -300,7 +316,7 @@ php -S localhost:8000
 ## **4. Finish your OJS installation**
 1. Go to [localhost:8000](http://localhhost:8000) in your browser. And follow the instructions on the page.
 
-2. Start the database with: 
+2. Start PostgreSQL with (if it is not already started): 
     ```
     brew services start postgresql
     ```
@@ -310,19 +326,19 @@ php -S localhost:8000
     brw services stop postgresql 
     ```
 
-3. Check that all files under Pre-Installations steps are writable. It should a *Yes* next to the file name. You can edit permissions with the `chmod 777 <filename_or_foldername>` command.
+3. Check that all files under Pre-Installations steps are writable. It should be a *Yes* next to the file name. You can edit permissions with the `chmod 777 <filename_or_foldername>` command. With `ls -l` you can check if the rights got adapted. 
 
-3. Create an administrator account with username, password, and email.
+4. Create an administrator account with username, password, and email.
 
-4. Set the locales and character sets.
+5. Set the locales and character sets.
 
-5. Create a folder for upload files which accessible to OJS and write the path into the specified field.
+6. Create a folder for upload files which accessible to OJS and write the path into the specified field.
 
-6. Make sure PostgreSQL is selected as the database driver. 
+7. Make sure PostgreSQL is selected as the database driver. 
 
-7. Enter your user and its password that you have created in Step 2 into the database form.
+8. Enter your user and its password that you have created in Step 2 into the database form.
 
-8. For the database name you can enter the already existing database or you enter a new database name.
+9. For the database name you can enter the already existing database or you enter a new database name.
 
 10. Do not change the OAI settings.
 
