@@ -92,7 +92,7 @@ Now install the PostgreSQL extension for php:
 ```bash
 sudo apt-get install php-pgsql
 ```
-
+(If this does not work for you try adding the php version, e.g. `sudo apt-get install php7.4-pgsql`.)
 
 <br/>
 
