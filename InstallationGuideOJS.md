@@ -132,7 +132,7 @@ Alternatively, you can also run PostgeSQL in a Docker container. *Although, the 
 docker run --name ojs-dev-postgres -p 5432:5432 -e POSTGRES_USER=ojs -e POSTGRES_PASSWORD=ojs -v $(pwd)/postgres-data:/var/lib/postgresql/data postgres:13
 ```
 
-This runs the latest release of PosgreSQL version 9 on the default port on the host machine, and creates a user `ojs` with the same password. Optionally, you can also mounts a local directory for persistent data storage.
+This runs the latest release of PosgreSQL version 13 on the default port on the host machine, and creates a user `ojs` with the same password. Optionally, you can also mounts a local directory for persistent data storage.
 
 Before starting the docker it is important to stop the native installation of PostgreSQL.
 ```
