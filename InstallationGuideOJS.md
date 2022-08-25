@@ -23,7 +23,7 @@ If you do not have PHP then install it with this command:
 sudo apt-get install php  
 ```
 
-Make sure you have the PHP extensions `xml`, `mbstring`, `intl` and `zip` installed. You can add extensions to PHP with the command:
+Make sure you have the PHP extensions `xml`, `mbstring`, `intl`, `curl` and `zip` installed. You can add extensions to PHP with the command:
 
 ```bash
 sudo apt-get install php-<extension name>
