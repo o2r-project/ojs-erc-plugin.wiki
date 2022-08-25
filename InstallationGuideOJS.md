@@ -36,7 +36,7 @@ Your Apache version, it should be at least 1.3.2.
 
 ### **Other Tools**
 
-You also need the [`composer`](https://getcomposer.org/download/) and [`npm`](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm#using-a-node-version-manager-to-install-nodejs-and-npm) command line tools.
+You also need the [`composer`](https://getcomposer.org/download/) and [`npm`](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm#using-a-node-version-manager-to-install-nodejs-and-npm) command line tools. **Tested with composer 2.3.10 and npm 16.13.1.**
 
 ---
 <br/>
